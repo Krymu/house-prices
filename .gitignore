@@ -1,0 +1,27 @@
+# virtual env
+.venv/
+
+# macOS + editor cruft
+.DS_Store
+
+# python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# test & tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+
+# notebooks' temp folders (even if we mostly avoid ipynb)
+.ipynb_checkpoints/
+
+# local data (we’ll keep raw/processed here but not in git)
+data/
+
+# secrets/config
+.env
