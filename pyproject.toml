@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "house-prices"
+version = "0.1.0"
+description = "Reproducible ML project with src layout, Typer CLI, and sklearn pipelines."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "typer>=0.12",
+  "kaggle>=1.7",
+]
+
+[project.scripts]
+hp = "house_prices.cli:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+extend-exclude = ["data", ".venv"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle/pyflakes, I: import sort, UP: pyupgrade, B: bugbear
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

@@ -21,7 +21,10 @@ coverage.xml
 .ipynb_checkpoints/
 
 # local data (we’ll keep raw/processed here but not in git)
-data/
+/data/
 
 # secrets/config
 .env
+
+# scratch-pad
+scratch.py
