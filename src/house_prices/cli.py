@@ -47,8 +47,11 @@ def ingest(
 @app.command()
 def validate(
     csv_path: Annotated[Path, typer.Argument(help="Path to a CSV to validate")],
-    show_cols: Annotated[bool, typer.Option(help="Print all column names")] = True,
-    show_missing: Annotated[bool, typer.Option(help="Show columns with missing values")] = False,
+    show_cols: Annotated[bool, typer.Option(help="Print all column names")] = False,
+    show_missing: Annotated[bool, typer.Option(help="Show columns with missing values")] = True,
+    require_cols: Annotated[
+        str | None, typer.Option(help="Comma-separated list of columns that must exist")
+    ] = None,
 ):
     """Quick sanity checks for a CSV (rows, cols, missing)"""
     from .data.validate import quick_summary
@@ -70,6 +73,16 @@ def validate(
                 typer.echo(f"   - {col}: {n}")
         else:
             typer.echo("No missing values detected.")
+
+    if require_cols:
+        required = {c.strip() for c in require_cols.split(",") if c.strip()}
+        missing = sorted(required - set(summary.columns))
+        if missing:
+            typer.echo("Missing required columns:")
+            for c in missing:
+                typer.echo(f"   - {c}")
+        else:
+            typer.echo("All required columns are present.")
 
 
 if __name__ == "__main__":
